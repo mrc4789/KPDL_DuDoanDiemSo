@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Phân tích dữ liệu điểm số học sinh">
+    <title>Phân tích dữ liệu</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="analysis">
+    <header data-site-header></header>
+    <main>
+        <section class="page-hero">
+            <div class="container narrow">
+                <h1>Điều gì liên quan đến điểm thi?</h1>
+            </div>
+        </section>
+        <section class="stats-strip light">
+            <div class="container stats-grid">
+                <div><b data-summary="total">80.000</b><span>Bản ghi</span></div>
+                <div><b>30</b><span>Đặc trưng</span></div>
+                <div><b data-summary="average">89,1</b><span>Điểm trung bình</span></div>
+                <div><b data-summary="range">36-100</b><span>Khoảng điểm</span></div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container analysis-grid">
+                <div class="data-card">
+                    <div class="card-heading">
+                        <div><span class="eyebrow">Tương quan Pearson</span><h2>Tín hiệu số nổi bật</h2></div>
+                        <p>Thanh xanh: cùng chiều · Thanh đỏ: ngược chiều</p>
+                    </div>
+                    <div class="bar-list" id="correlations-list"><p>Đang tải dữ liệu...</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="section soft-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Điểm trung bình theo ngành học</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Ngành học</th><th>Số bản ghi</th><th>Điểm trung bình</th></tr></thead>
+                        <tbody id="majors-table"><tr><td colspan="3">Đang tải dữ liệu...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

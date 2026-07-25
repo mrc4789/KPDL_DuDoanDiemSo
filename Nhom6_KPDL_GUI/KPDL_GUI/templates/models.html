@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kết quả đánh giá các mô hình dự đoán">
+    <title>Mô hình</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="models">
+    <header data-site-header></header>
+    <main>
+        <section class="page-hero">
+            <div class="container narrow">
+                <h1>Kết quả đánh giá</h1>
+                <p>Ba thuật toán được huấn luyện và đánh giá trên cùng một tập dữ liệu để chọn kết quả tốt nhất</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-heading centered">
+                    <h2>XGBoost cho kết quả tốt nhất</h2>
+                    <p>Cả ba mô hình đều đạt tiêu chí R² ≥ 0,75 và RMSE ≤ 5 điểm</p>
+                </div>
+                <div class="metric-cards">
+                    <article class="winner">
+                        <div><span>Tốt nhất</span><h3>XGBoost</h3></div>
+                        <strong>0.8736</strong><small>R² Score</small>
+                        <dl><div><dt>RMSE</dt><dd>4.1657</dd></div><div><dt>MAE</dt><dd>3.2292</dd></div></dl>
+                    </article>
+                    <article>
+                        <div><h3>Linear Regression</h3></div>
+                        <strong>0.8715</strong><small>R² Score</small>
+                        <dl><div><dt>RMSE</dt><dd>4.1995</dd></div><div><dt>MAE</dt><dd>3.1968</dd></div></dl>
+                    </article>
+                    <article>
+                        <div><h3>Random Forest</h3></div>
+                        <strong>0.8712</strong><small>R² Score</small>
+                        <dl><div><dt>RMSE</dt><dd>4.2057</dd></div><div><dt>MAE</dt><dd>3.2967</dd></div></dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dự đoán điểm thi cuối kỳ">
+    <title>Dự đoán điểm</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="predict">
+    <header data-site-header></header>
+    <main>
+        <section class="page-hero compact">
+            <div class="container narrow">
+                <h1>Ước lượng điểm thi cuối kỳ</h1>
+            </div>
+        </section>
+
+        <section class="section form-section">
+            <div class="container predict-layout">
+                <form class="predict-form" id="prediction-form">
+                    <section class="form-card">
+                        <div class="form-card-title"><span>1</span><div><h2>Việc học hiện tại</h2><p>Những thông tin có liên hệ rõ nhất với kết quả học tập.</p></div></div>
+                        <div class="field-grid">
+                            <label class="field"><span>Giờ học mỗi ngày</span><small>Không tính thời gian ở lớp</small><input type="number" name="study_hours_per_day" value="4" min="0" max="12" step="0.1" required></label>
+                            <label class="field"><span>Tỷ lệ chuyên cần (%)</span><small>Tỷ lệ tham dự các buổi học</small><input type="number" name="attendance_percentage" value="90" min="0" max="100" step="0.5" required></label>
+                            <label class="field"><span>GPA trước đó</span><small>Theo thang điểm 4</small><input type="number" name="previous_gpa" value="3.3" min="0" max="4" step="0.01" required></label>
+                            <label class="field"><span>Quản lý thời gian</span><small>Tự đánh giá từ 0 đến 10</small><input type="number" name="time_management_score" value="8" min="0" max="10" step="0.1" required></label>
+                            <label class="field"><span>Động lực học tập</span><small>Tự đánh giá từ 1 đến 10</small><input type="number" name="motivation_level" value="8" min="1" max="10" required></label>
+                            <label class="field"><span>Có hỗ trợ học tập?</span><small>Học kèm, nhóm học hoặc giờ tư vấn</small><select name="access_to_tutoring"><option value="No">Không</option><option value="Yes" selected>Có</option></select></label>
+                        </div>
+                    </section>
+
+                    <section class="form-card">
+                        <div class="form-card-title"><span>2</span><div><h2>Sức khỏe và sinh hoạt</h2><p>Chọn giá trị gần nhất với một tuần điển hình.</p></div></div>
+                        <div class="field-grid">
+                            <label class="field"><span>Giờ ngủ mỗi ngày</span><small>Mức trung bình gần đây</small><input type="number" name="sleep_hours" value="7.5" min="3" max="12" step="0.1" required></label>
+                            <label class="field"><span>Mức độ căng thẳng</span><small>Từ 1 là thấp đến 10 là cao</small><input type="number" name="stress_level" value="5" min="1" max="10" step="0.1" required></label>
+                            <label class="field"><span>Tổng giờ dùng màn hình</span><small>Bao gồm học tập và giải trí</small><input type="number" name="screen_time" value="6" min="0" max="18" step="0.1" required></label>
+                            <label class="field"><span>Mức lo âu thi cử</span><small>Từ 1 là thấp đến 10 là cao</small><input type="number" name="exam_anxiety_score" value="5" min="1" max="10" required></label>
+                        </div>
+                    </section>
+
+                    <details class="advanced-card">
+                        <summary><span><b>Thông tin nâng cao</b><small>Tùy chọn · Đã điền sẵn giá trị gợi ý</small></span><i>+</i></summary>
+                        <div class="advanced-content">
+                            <h3>Thông tin học tập</h3>
+                            <div class="field-grid">
+                                <label class="field"><span>Học kỳ</span><small></small><input type="number" name="semester" value="4" min="1" max="8" required></label>
+                                <label class="field"><span>Môi trường học</span><small></small><select name="study_environment"><option value="Quiet Room">Phòng yên tĩnh</option><option value="Library" selected>Thư viện</option><option value="Co-Learning Group">Nhóm học tập</option><option value="Dorm">Ký túc xá</option><option value="Cafe">Quán cà phê</option></select></label>
+                                <label class="field"><span>Phong cách học</span><small></small><select name="learning_style"><option value="Visual" selected>Thị giác</option><option value="Reading">Đọc/Viết</option><option value="Auditory">Thính giác</option><option value="Kinesthetic">Vận động</option></select></label>
+                                <label class="field"><span>Ngành học</span><small></small><select name="major"><option value="Computer Science" selected>Khoa học máy tính</option><option value="Engineering">Kỹ thuật</option><option value="Business">Kinh doanh</option><option value="Biology">Sinh học</option><option value="Psychology">Tâm lý học</option><option value="Arts">Nghệ thuật</option></select></label>
+                            </div>
+
+                            <h3>Sinh hoạt và tâm lý</h3>
+                            <div class="field-grid">
+                                <label class="field"><span>Giờ dùng mạng xã hội</span><small></small><input type="number" name="social_media_hours" value="2" min="0" max="10" step="0.1" required></label>
+                                <label class="field"><span>Giờ xem phim/giải trí</span><small></small><input type="number" name="netflix_hours" value="1" min="0" max="8" step="0.1" required></label>
+                                <label class="field"><span>Số buổi tập thể dục/tuần</span><small></small><input type="number" name="exercise_frequency" value="4" min="0" max="7" required></label>
+                                <label class="field"><span>Sức khỏe tinh thần</span><small></small><input type="number" name="mental_health_rating" value="8" min="1" max="10" step="0.1" required></label>
+                                <label class="field"><span>Chất lượng dinh dưỡng</span><small></small><select name="diet_quality"><option value="Poor">Chưa tốt</option><option value="Fair">Khá</option><option value="Good" selected>Tốt</option></select></label>
+                                <label class="field"><span>Tham gia ngoại khóa</span><small></small><select name="extracurricular_participation"><option value="No">Không</option><option value="Yes" selected>Có</option></select></label>
+                            </div>
+
+                            <h3>Thông tin nền</h3>
+                            <div class="field-grid">
+                                <label class="field"><span>Tuổi</span><small></small><input type="number" name="age" value="20" min="15" max="30" required></label>
+                                <label class="field"><span>Giới tính</span><small></small><select name="gender"><option value="Female" selected>Nữ</option><option value="Male">Nam</option><option value="Other">Khác</option></select></label>
+                                <label class="field"><span>Có làm thêm?</span><small></small><select name="part_time_job"><option value="No" selected>Không</option><option value="Yes">Có</option></select></label>
+                                <label class="field"><span>Mức hoạt động xã hội</span><small></small><input type="number" name="social_activity" value="4" min="0" max="10" required></label>
+                                <label class="field"><span>Chất lượng Internet</span><small></small><select name="internet_quality"><option value="Low">Thấp</option><option value="Medium">Trung bình</option><option value="High" selected>Cao</option></select></label>
+                                <label class="field"><span>Có nguy cơ bỏ học?</span><small></small><select name="dropout_risk"><option value="No" selected>Không</option><option value="Yes">Có</option></select></label>
+                                <label class="field"><span>Học vấn phụ huynh</span><small></small><select name="parental_education_level"><option value="High School">THPT</option><option value="Some College">Cao đẳng/Đại học chưa hoàn thành</option><option value="Bachelor" selected>Cử nhân</option><option value="Master">Thạc sĩ</option><option value="PhD">Tiến sĩ</option></select></label>
+                                <label class="field"><span>Thu nhập gia đình</span><small></small><select name="family_income_range"><option value="Low">Thấp</option><option value="Medium" selected>Trung bình</option><option value="High">Cao</option></select></label>
+                                <label class="field"><span>Hỗ trợ từ gia đình</span><small></small><input type="number" name="parental_support_level" value="8" min="1" max="10" required></label>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="submit-card">
+                        <div><b>Sẵn sàng xem kết quả?</b><span>Lịch sử dự đoán chỉ được lưu trên trình duyệt đang sử dụng.</span></div>
+                        <button class="button primary large" type="submit">Phân tích và dự đoán <span>→</span></button>
+                    </div>
+                </form>
+
+                <aside class="form-aside">
+                    <div class="aside-card tip"><b>Mẹo nhập liệu</b><p>Hãy dùng giá trị trung bình của 2-4 tuần gần nhất thay vì chỉ một ngày</p></div>
+                    <a class="aside-history-link" href="#prediction-history">Xem lịch sử dự đoán ↓</a>
+                </aside>
+            </div>
+        </section>
+
+        <section class="result-section hidden" id="result">
+            <div class="container">
+                <div class="error-box hidden" id="result-error"></div>
+                <div id="result-content">
+                    <div class="result-header"><span class="eyebrow">Kết quả của bạn</span><h2>Điểm dự đoán và hướng cải thiện</h2></div>
+                    <div class="result-grid">
+                        <div class="main-result">
+                            <span>Điểm thi dự đoán</span>
+                            <div class="big-score"><span id="result-score">--</span><small>/100</small></div>
+                            <b id="result-label">Đang phân tích</b>
+                            <p id="result-message"></p>
+                            <div class="confidence-note">Sai số tham khảo khoảng ±4,17 điểm</div>
+                        </div>
+                        <div class="scenario-card">
+                            <span>Kịch bản cải thiện thói quen</span>
+                            <div><b id="improved-score">--</b><small>điểm dự đoán</small></div>
+                            <strong id="result-gain"></strong>
+                            <p>Mô phỏng khi tăng chuyên cần, ổn định giấc ngủ và cải thiện quản lý thời gian</p>
+                            <small class="disclaimer">Đây là kết quả mô phỏng từ mô hình</small>
+                        </div>
+                        <div class="models-result">
+                            <span>So sánh ba mô hình</span>
+                            <div id="models-result-list"></div>
+                        </div>
+                    </div>
+                    <div class="recommend-heading"><div><span class="eyebrow">Việc nên làm tiếp theo</span><h2>Ưu tiên cải thiện từng bước</h2></div><p>Không cần thay đổi mọi thứ cùng lúc. Hãy bắt đầu từ mục đầu tiên.</p></div>
+                    <div class="recommend-grid" id="recommendations-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section" id="prediction-history">
+            <div class="container">
+                <div class="history-heading">
+                    <div>
+                        <h2>Lịch sử dự đoán điểm</h2>
+                    </div>
+                    <button class="history-clear hidden" id="clear-history" type="button">Xóa lịch sử</button>
+                </div>
+                <div class="history-empty" id="history-empty">
+                    <b>Chưa có lịch sử dự đoán</b>
+                    <span>Kết quả sẽ xuất hiện tại đây sau lần dự đoán đầu tiên</span>
+                </div>
+                <div class="history-table-wrap hidden" id="history-table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Thông tin chính</th>
+                                <th>Điểm dự đoán</th>
+                                <th>Đánh giá</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

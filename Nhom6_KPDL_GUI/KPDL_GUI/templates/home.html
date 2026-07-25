@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ứng dụng dự đoán điểm số học sinh">
+    <title>Nhóm 6 · Dự đoán điểm số học sinh</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-page="home">
+    <header data-site-header></header>
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h1>Dự đoán điểm số học sinh</h1>
+                    <p>Ước lượng điểm thi cuối kỳ từ thói quen học tập và nhận gợi ý rõ ràng về những việc nên ưu tiên</p>
+                    <div class="hero-actions">
+                        <a class="button primary large" href="/predict">Dự đoán điểm của bạn <span>→</span></a>
+                        <a class="button ghost large" href="/analysis">Khám phá dữ liệu</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="score-preview">
+                        <div class="preview-top"><span>Dự đoán mẫu</span><b>XGBoost</b></div>
+                        <div class="preview-score">86<span>/100</span></div>
+                        <div class="preview-label">Kết quả tốt</div>
+                        <div class="mini-bars">
+                            <div><span>Chuyên cần</span><i style="--width:92%"></i><b>92%</b></div>
+                            <div><span>Động lực</span><i style="--width:80%"></i><b>8/10</b></div>
+                            <div><span>Quản lý thời gian</span><i style="--width:75%"></i><b>7.5/10</b></div>
+                        </div>
+                    </div>
+                    <div class="floating-note note-one"><b>+4,2 điểm</b><span>Kịch bản cải thiện</span></div>
+                    <div class="floating-note note-two"><b>87,36%</b><span>Độ chính xác R²</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div class="container stats-grid">
+                <div><b data-summary="total">80.000</b><span>Hồ sơ học sinh</span></div>
+                <div><b>30</b><span>Yếu tố được phân tích</span></div>
+                <div><b data-summary="average">89,1</b><span>Điểm trung bình</span></div>
+                <div><b data-summary="high_scores">--</b><span>Đạt từ 90 điểm</span></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading centered">
+                    <h2>Ba bước để biết bạn nên cải thiện điều gì</h2>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card"><span>01</span><h3>Chia sẻ thói quen</h3><p>Nhập giờ học, chuyên cần, giấc ngủ và một số thông tin nền</p></article>
+                    <article class="step-card featured"><span>02</span><h3>Nhận điểm dự đoán</h3><p>Ba mô hình cùng phân tích để đưa ra kết quả tham khảo</p></article>
+                    <article class="step-card"><span>03</span><h3>Chọn việc cần làm</h3><p>Nhận danh sách hành động ngắn gọn, ưu tiên yếu tố có thể thay đổi</p></article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
